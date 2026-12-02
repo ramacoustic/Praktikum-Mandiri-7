@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Penilaian Mahasiswa</title>
+
+      <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .form-box {
+      max-width: 400px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+      text-align: center;
+      color: #1f2937;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: bold;
+      color: #374151;
+    }
+
+    input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      font-size: 15px;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      font-size: 16px;
+      color: #ffffff;
+      background-color: #2563eb;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    #hasil {
+      margin-top: 20px;
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 6px;
+    }
+
+    #hasil:empty {
+      display: none;
+    }
+
+    .lulus {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .tidak-lulus {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    .error {
+      background-color: #fef9c3;
+      color: #854d0e;
+    }
+  </style>
+
+</head>
+<body>
+  
+      <div class="form-box">
+    <h1>Form Penilaian Mahasiswa</h1>
+
+    <label for="nama">Nama Mahasiswa</label>
+    <input type="text" id="nama" placeholder="Contoh: Andi">
+
+    <label for="nilai">Nilai (0–100)</label>
+    <input type="number" id="nilai" placeholder="Contoh: 85">
+
+    <button id="btnProses">Proses Nilai</button>
+
+    <!-- Hasil proses akan muncul di sini -->
+    <p id="hasil"></p>
+  </div>
+
+    <script>
+    // Mengambil elemen HTML berdasarkan id
+    const inputNama = document.getElementById("nama");
+    const inputNilai = document.getElementById("nilai");
+    const tombolProses = document.getElementById("btnProses");
+    const hasil = document.getElementById("hasil");
+
+    // Function dengan parameter (nilai) dan return (status kelulusan)
+    function tentukanStatus(nilai) {
+      if (nilai >= 60) {
+        return "Lulus";
+      } else {
+        return "Tidak Lulus";
+      }
+    }
+
+    // Function yang dijalankan saat tombol Proses Nilai diklik
+    function prosesNilai() {
+      // Ambil isi input, trim() membuang spasi di awal dan akhir
+      const nama = inputNama.value.trim();
+      const nilaiTeks = inputNilai.value.trim();
+
+      // Hapus warna hasil sebelumnya
+      hasil.className = "";
+
+      // Validasi 1: nama tidak boleh kosong
+      if (nama === "") {
+        hasil.textContent = "Nama wajib diisi!";
+        hasil.className = "error";
+        return;
+      }
+
+      // Validasi 2: nilai wajib diisi
+      if (nilaiTeks === "") {
+        hasil.textContent = "Nilai wajib diisi!";
+        hasil.className = "error";
+        return;
+      }
+
+      // Ubah teks nilai menjadi angka
+      const nilai = Number(nilaiTeks);
+
+      // Validasi 3: nilai harus 0 sampai 100
+      if (nilai < 0 || nilai > 100) {
+        hasil.textContent = "Nilai harus 0–100!";
+        hasil.className = "error";
+        return;
+      }
+
+      // Semua data benar, tentukan status lalu tampilkan hasilnya
+      const status = tentukanStatus(nilai);
+      hasil.textContent = nama + " — " + nilai + " — " + status;
+
+      if (status === "Lulus") {
+        hasil.className = "lulus";
+      } else {
+        hasil.className = "tidak-lulus";
+      }
+    }
+
+    // Pasang event click pada tombol Proses Nilai
+    tombolProses.addEventListener("click", prosesNilai);
+  </script>
+</body>
+</html>
